@@ -1,0 +1,15 @@
+<tr id="<%= dom_id(user) %>" class="text-[#d5d9e8] light:text-[#38445c]">
+  <td class="whitespace-nowrap px-3 py-3"><%= user.id %></td>
+  <td class="whitespace-nowrap px-3 py-3 font-semibold text-[#f6f7ff] light:text-[#1c2435]"><%= user.name %></td>
+  <td class="whitespace-nowrap px-3 py-3"><%= user.email %></td>
+  <td class="whitespace-nowrap px-3 py-3"><%= user.phone.presence || "—" %></td>
+  <td class="whitespace-nowrap px-3 py-3">
+    <span class="rounded-full px-2.5 py-1 text-xs font-semibold <%= user.blocked? ? 'bg-[#ff4f75]/15 text-[#ff9db1] light:bg-[#fff2f5] light:text-[#9f1d43]' : 'bg-[#38d8cf]/10 text-[#69e5dc] light:bg-[#e9fbfa] light:text-[#08736e]' %>">
+      <%= user.blocked? ? "Заблокирован" : "Активен" %>
+    </span>
+  </td>
+  <td class="whitespace-nowrap px-3 py-3"><%= l(user.created_at, format: :short) %></td>
+  <td class="whitespace-nowrap px-3 py-3">
+    <%= button_to(user.blocked? ? "Разблокировать" : "Блокировать", toggle_block_admin_user_path(user), method: :patch, form: { data: { turbo_frame: "admin_users" } }, class: "h-11 w-36 rounded-xl border-2 border-[#3a4160] px-4 text-sm font-bold text-[#c6cbea] transition hover:border-[#8c73ff] hover:bg-[#8c73ff]/10 light:border-[#d5dbea] light:text-[#59657c] light:hover:bg-[#eef0ff] light:hover:text-[#5f48bd]") %>
+  </td>
+</tr>

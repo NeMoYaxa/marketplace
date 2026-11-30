@@ -1,0 +1,25 @@
+<tr id="<%= dom_id(listing) %>" class="text-[#d5d9e8] light:text-[#38445c]">
+  <td class="whitespace-nowrap px-3 py-3"><%= listing.id %></td>
+  <td class="px-3 py-3">
+    <div class="grid h-14 w-20 place-items-center overflow-hidden rounded-lg bg-[#1a2034] text-[10px] text-[#7f88a3] light:bg-[#f1f4f9] light:text-[#657087]">
+      <% if listing.images.attached? %>
+        <%= image_tag listing.images.first, alt: listing.title, class: "h-full w-full object-cover" %>
+      <% else %>
+        Нет фото
+      <% end %>
+    </div>
+  </td>
+  <td class="max-w-56 px-3 py-3 font-semibold text-[#f6f7ff] light:text-[#1c2435]"><%= listing.title %></td>
+  <td class="whitespace-nowrap px-3 py-3"><%= listing.user.email %></td>
+  <td class="whitespace-nowrap px-3 py-3">
+    <% status_classes = { "active" => "bg-[#38d8cf]/10 text-[#69e5dc] light:bg-[#e9fbfa] light:text-[#08736e]", "sold" => "bg-[#8c73ff]/15 text-[#c8bdff] light:bg-[#eef0ff] light:text-[#7358d8]", "archived" => "bg-[#8990aa]/15 text-[#b8bfd2] light:bg-[#f1f4f9] light:text-[#657087]" } %>
+    <span class="rounded-full px-2.5 py-1 text-xs font-semibold <%= status_classes.fetch(listing.status) %>"><%= { "active" => "Активно", "sold" => "Продано", "archived" => "В архиве" }.fetch(listing.status) %></span>
+  </td>
+  <td class="px-3 py-3">
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <%= link_to "Редактировать", edit_listing_path(listing), data: { turbo_frame: "_top" }, class: "inline-flex h-11 w-36 shrink-0 items-center justify-center rounded-xl border-2 border-[#3a4160] px-4 text-sm font-bold text-[#c6cbea] transition hover:border-[#8c73ff] hover:bg-[#8c73ff]/10 light:border-[#d5dbea] light:text-[#59657c] light:hover:bg-[#eef0ff] light:hover:text-[#5f48bd]" %>
+      <div class="w-36"><%= render "shared/listing_status_menu", listing: listing, status_path: change_status_admin_listing_path(listing), form_data: { turbo_frame: "admin_listings" } %></div>
+      <%= button_to "Удалить", admin_listing_path(listing), method: :delete, data: { turbo_confirm: "Удалить объявление «#{listing.title}»?" }, form: { data: { turbo_frame: "admin_listings" } }, class: "h-11 w-36 shrink-0 rounded-xl border-2 border-[#ff6f8c]/55 px-4 text-sm font-bold text-[#ff9db1] transition hover:border-[#ff365f] hover:bg-[#ff365f] hover:text-white light:border-[#b4234d]/35 light:text-[#b4234d] light:hover:border-[#b4234d] light:hover:bg-[#b4234d] light:hover:text-black" %>
+    </div>
+  </td>
+</tr>

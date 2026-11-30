@@ -1,0 +1,28 @@
+<%= turbo_frame_tag "admin_listings" do %>
+  <section class="overflow-hidden rounded-2xl border border-[#252a40] bg-[#14182a]/70 p-5 shadow-[0_24px_70px_rgba(0,0,0,.2)] sm:p-6 light:border-[#dce1eb] light:bg-white">
+    <div class="mb-5 flex items-center justify-between gap-3">
+      <h2 class="text-xl font-bold text-[#fbfbff] light:text-[#1c2435]">Объявления</h2>
+      <span class="text-xs text-[#8990aa] light:text-[#657087]"><%= listings.total_count %> всего</span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[1050px] border-collapse text-center text-sm">
+        <thead class="text-xs text-[#8990aa] light:text-[#657087]">
+          <tr class="border-b border-[#303750] light:border-[#dce1eb]">
+            <th class="px-3 py-3">ID</th>
+            <th class="px-3 py-3">Миниатюра</th>
+            <th class="px-3 py-3">Заголовок</th>
+            <th class="px-3 py-3">Пользователь</th>
+            <th class="px-3 py-3">Статус</th>
+            <th class="px-3 py-3">Действия</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#252a40] light:divide-[#e5e9f1]">
+          <%= render partial: "admin/listings/listing", collection: listings, as: :listing %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-5"><%= paginate listings, param_name: :listings_page, params: { turbo_frame: "admin_listings" } %></div>
+  </section>
+<% end %>

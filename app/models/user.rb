@@ -10,6 +10,10 @@ class User < ApplicationRecord
 
   enum :role, { user: 0, admin: 1 }
 
+  def toggle_block!
+    update!(blocked: !blocked?)
+  end
+
   validates :name, presence: true, length: { minimum: 4, maximum: 50 }
   validates :phone, format: { with: /\A\+?\d{10,15}\z/ }, allow_blank: true
   validates :city, inclusion: { in: Listing::CITIES }, allow_blank: true, if: :city_changed?

@@ -1,0 +1,2 @@
+<%= turbo_stream.replace @listing, partial: "admin/listings/listing", locals: { listing: @listing } %>
+<%= turbo_stream.replace "flash", partial: "shared/flash" %>

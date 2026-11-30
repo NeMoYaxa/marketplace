@@ -1,0 +1,21 @@
+<% content_for :title, "Панель администратора — marketplace" %>
+
+<div class="min-h-screen bg-[radial-gradient(circle_at_8%_0,rgba(112,78,255,.12),transparent_25%),#080b14] text-[#f6f7ff] light:bg-[#f6f8fc] light:text-[#1c2435]">
+  <%= render "shared/marketplace_header" %>
+
+  <main class="mx-auto w-[calc(100%-28px)] max-w-[1440px] pb-20 pt-8 md:w-[calc(100%-48px)] md:pt-12">
+    <nav class="mb-6 text-sm text-[#8990aa] light:text-[#657087]" aria-label="Хлебные крошки">
+      <%= link_to "Панель", admin_root_path, class: "hover:text-[#c8bdff] light:hover:text-[#7358d8]" %>
+      <span class="mx-2">/</span>
+      <span class="text-[#f6f7ff] light:text-[#1c2435]">Модерация</span>
+    </nav>
+
+    <h1 class="mb-8 text-[clamp(28px,5vw,38px)] font-bold leading-tight tracking-[-.04em] text-[#fbfbff] light:text-[#1c2435]">Панель администратора</h1>
+
+    <div class="grid gap-8">
+      <%= render "admin/users/section", users: @users %>
+      <%= render "admin/listings/section", listings: @listings %>
+      <%= render "admin/categories/section", categories: @categories %>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,6 @@
+<%= turbo_frame_tag "admin_categories" do %>
+  <section class="rounded-2xl border border-[#252a40] bg-[#14182a]/70 p-5 shadow-[0_24px_70px_rgba(0,0,0,.2)] sm:p-8 light:border-[#dce1eb] light:bg-white">
+    <h2 class="mb-5 text-xl font-bold text-[#fbfbff] light:text-[#1c2435]">Редактирование категории</h2>
+    <%= render "form", category: @category, parent_categories: @parent_categories %>
+  </section>
+<% end %>

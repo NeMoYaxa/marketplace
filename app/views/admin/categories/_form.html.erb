@@ -1,0 +1,36 @@
+<%= form_with model: [:admin, category], class: "grid max-w-2xl gap-5" do |form| %>
+  <% if category.errors.any? %>
+    <div class="rounded-xl border border-[#ff6f8c]/30 bg-[#ff4f75]/[.08] px-4 py-3 text-xs text-[#ffb5c4] light:border-[#b4234d]/25 light:bg-[#fff2f5] light:text-[#9f1d43]" role="alert">
+      <ul class="list-inside list-disc space-y-1">
+        <% category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-2">
+    <%= form.label :name, "Название", class: "text-[13px] font-semibold text-[#c6cbe0] light:text-[#4e5a72]" %>
+    <%= form.text_field :name, required: true, class: "h-12 w-full rounded-xl border border-[#2d334c] bg-[#090c17]/[.68] px-[15px] text-sm text-[#f6f7ff] outline-none focus:border-[#8c73ff] light:border-[#d5dce8] light:bg-white light:text-[#1c2435]" %>
+  </div>
+
+  <div class="grid gap-2">
+    <%= form.label :slug, "Slug", class: "text-[13px] font-semibold text-[#c6cbe0] light:text-[#4e5a72]" %>
+    <%= form.text_field :slug, required: true, class: "h-12 w-full rounded-xl border border-[#2d334c] bg-[#090c17]/[.68] px-[15px] text-sm text-[#f6f7ff] outline-none focus:border-[#8c73ff] light:border-[#d5dce8] light:bg-white light:text-[#1c2435]" %>
+  </div>
+
+  <div class="grid gap-2">
+    <%= form.label :parent_id, "Родительская категория", class: "text-[13px] font-semibold text-[#c6cbe0] light:text-[#4e5a72]" %>
+    <%= form.collection_select :parent_id, parent_categories, :id, :name, { include_blank: "Без родителя" }, { class: "h-12 w-full rounded-xl border border-[#2d334c] bg-[#090c17]/[.68] px-[15px] text-sm text-[#f6f7ff] outline-none focus:border-[#8c73ff] light:border-[#d5dce8] light:bg-white light:text-[#1c2435]" } %>
+  </div>
+
+  <div class="grid gap-2">
+    <%= form.label :position, "Позиция", class: "text-[13px] font-semibold text-[#c6cbe0] light:text-[#4e5a72]" %>
+    <%= form.number_field :position, min: 0, class: "h-12 w-full rounded-xl border border-[#2d334c] bg-[#090c17]/[.68] px-[15px] text-sm text-[#f6f7ff] outline-none focus:border-[#8c73ff] light:border-[#d5dce8] light:bg-white light:text-[#1c2435]" %>
+  </div>
+
+  <div class="flex flex-wrap gap-3">
+    <%= form.submit(category.persisted? ? "Сохранить" : "Создать категорию", class: "inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#8968ff] via-[#5d8bff] to-[#38d8cf] px-5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(104,105,255,.24)] transition hover:-translate-y-0.5 hover:brightness-110") %>
+    <%= link_to "Отмена", admin_root_path, data: { turbo_frame: "admin_categories" }, class: "inline-flex min-h-11 items-center justify-center rounded-xl border border-[#3a4160] px-5 text-sm font-semibold text-[#c6cbea] light:border-[#d5dbea] light:text-[#59657c]" %>
+  </div>
+<% end %>

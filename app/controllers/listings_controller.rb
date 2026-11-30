@@ -1,6 +1,7 @@
 class ListingsController < ApplicationController
   before_action :authenticate_user!, except: %i[show index]
-  before_action :set_listing, only: %i[edit update destroy update_status]
+  before_action :set_listing, only: %i[edit update]
+  before_action :set_owned_listing, only: %i[destroy update_status]
 
   def index
     @listings = Listing.active
@@ -44,6 +45,8 @@ class ListingsController < ApplicationController
     if @listing.update(listing_params.except(:images))
       attach_new_images
       redirect_to @listing, notice: "Объявление обновлено"
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -57,6 +60,10 @@ class ListingsController < ApplicationController
   private
 
   def set_listing
+    @listing = current_user.admin? ? Listing.find(params[:id]) : current_user.listings.find(params[:id])
+  end
+
+  def set_owned_listing
     @listing = current_user.listings.find(params[:id])
   end
 

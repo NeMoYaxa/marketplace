@@ -1,0 +1,11 @@
+<tr id="<%= dom_id(category) %>" class="text-[#d5d9e8] light:text-[#38445c]">
+  <td class="whitespace-nowrap px-3 py-3"><%= category.id %></td>
+  <td class="whitespace-nowrap px-3 py-3 font-semibold text-[#f6f7ff] light:text-[#1c2435]"><%= category.name %></td>
+  <td class="whitespace-nowrap px-3 py-3"><%= "#{category.slug} / #{category.parent&.name || '—'}" %></td>
+  <td class="whitespace-nowrap px-3 py-3">
+    <div class="flex items-center justify-center gap-2">
+      <%= link_to "Редактировать", edit_admin_category_path(category), data: { turbo_frame: "admin_categories" }, class: "inline-flex h-11 w-36 items-center justify-center rounded-xl border-2 border-[#3a4160] px-4 text-sm font-bold text-[#c6cbea] transition hover:border-[#8c73ff] hover:bg-[#8c73ff]/10 light:border-[#d5dbea] light:text-[#59657c] light:hover:bg-[#eef0ff] light:hover:text-[#5f48bd]" %>
+      <%= button_to "Удалить", admin_category_path(category), method: :delete, data: { turbo_confirm: "Удалить категорию «#{category.name}» и её объявления?" }, form: { data: { turbo_frame: "admin_categories" } }, class: "h-11 w-36 rounded-xl border-2 border-[#ff6f8c]/55 px-4 text-sm font-bold text-[#ff9db1] transition hover:border-[#ff365f] hover:bg-[#ff365f] hover:text-white light:border-[#b4234d]/35 light:text-[#b4234d] light:hover:border-[#b4234d] light:hover:bg-[#b4234d] light:hover:text-black" %>
+    </div>
+  </td>
+</tr>
